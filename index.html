@@ -4,10 +4,17 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+<!--Bootstrap css map-->
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
 
+<!--Social media-->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+<!--eigen css-->
 <link rel="stylesheet" href="css/reset.css">
 <link rel="stylesheet" href="css/style.css">
+
 
 <title>Portfolio</title>
 
@@ -20,9 +27,9 @@
 <header class="p-4">
 <div class="container">
 <div class="row align-items-center text-center text-md-start">
-<div class="col-md-2 col-12 mb-3 mb-md-0">
 
-<img src="afbeeldingen/logo.png" alt="logo" class="img-fluid" style="max-height:80px;">
+<div class="col-md-2 col-12 mb-3 mb-md-0">
+    <img src="afbeeldingen/logo.png" alt="logo" class="img-fluid" style="max-height:130px;">
 </div>
 
 <!-- titel -->
@@ -30,6 +37,22 @@
 <h1 class="m-0">Home</h1>
 </div>
 
+<!--Social media-->
+    <aside class="col-md-2 col-12 text-center social-icons">
+
+        <a href="https://www.instagram.com/julesvd9" target="_blank">
+            <i class="bi bi-instagram"></i>
+        </a>
+
+        <a href="https://wa.me/32483296643" target="_blank">
+            <i class="bi bi-whatsapp"></i>
+        </a>
+
+        <a href="https://www.linkedin.com/" target="_blank">
+            <i class="bi bi-linkedin"></i>
+        </a>
+    </aside>
+</div>
 </div>
 </header>
 
@@ -48,17 +71,33 @@
     <a class="nav-link" href="portfolio.html">Projects</a>
 </li>
 
+<li class="nav-item">
+    <a class="nav-link" href="klanten.html">Klanten</a>
+</li>
+
 <li class="nav-item dropdown">
     <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"> Detail page
 
     </a>
 
-    <ul class="dropdown-menu">
+  <ul class="dropdown-menu">
         <li>
-            <a class="dropdown-item" href="project1-3.html">Projecten 1-3</a>
+            <a class="dropdown-item" href="serverbeheer.html">Project 1</a>
         </li>
         <li>
-            <a class="dropdown-item" href="project4-6.html">Projecten 4-6</a>
+            <a class="dropdown-item" href="scripting.html">Project 2</a>
+        </li>
+        <li>
+            <a class="dropdown-item" href="Projectvaardigheden.html">Project 3</a>
+        </li>
+        <li>
+            <a class="dropdown-item" href="elektriciteit.html">Project 4</a>
+        </li>
+        <li>
+            <a class="dropdown-item" href="besturingsyst.html">Project 5</a>
+        </li>
+        <li>
+            <a class="dropdown-item" href="webtech.html">Project 6</a>
         </li>
     </ul>
 </li>
@@ -76,68 +115,139 @@
 <!--main-->
 <main class="container my-5">
 
-<!-- Intro-->
-<div class="text-center mb-5">
-<p>
-Mijn naam is Jules Van Dam en ik ben student Systeem- en Netwerkbeheer aan de AP Hogeschool Antwerpen. Ik woon in de regio Antwerpen en heb een sterke interesse in IT-infrastructuur, netwerken en technologie. Deze website werd ontwikkeld als onderdeel van een opdracht voor het vak Webtechnologie intro, waarbij ik mijn basiskennis van HTML en webontwikkeling toepas.
-Op deze portfolio-website zal u mijn projecten, ambities en vaardigheden kunnen terugvinden.
-</p>
+<!-- Hero section -->
+<section class="text-center py-5 hero-section">
+
+    <h1 class="display-4 fw-bold">
+        Welkom op mijn portfolio
+    </h1>
+
+    
+    <p class="lead mt-3">
+        Student Systeem en netwerkbeheer aan de Artesis-Plantijn hogeschool
+    </p>
+
+    <a href="portfolio.html" class="btn btn-custom btn-lg mt-3">
+        Bekijk mijn projecten
+    </a>
+
+</section>
+
+
+<!-- leaflet map -->
+<div class="text-center">
+    <div id="map"></div>
 </div>
 
 <hr class="border-light">
 
-<!-- 3 afbeeldingen -->
-<div class="row text-center my-5 section-dark p-4 g-4">
+<!--Slideshow-->
 
-<div class="col-md-4">
-    <img src="afbeeldingen/coding-on-laptop.jpg" class="img-fluid w-100 mb-2">
-    <p>Afbeelding 1</p>
-</div>
-
-<div class="col-md-4">
-    <img src="afbeeldingen/pexels-field-engineer-147254-442150.jpg" class="img-fluid w-100 mb-2">
-    <p>Afbeelding 2</p>
-</div>
-
-<div class="col-md-4">
-    <img src="afbeeldingen/hands-on-desk-at-meeting.jpg" class="img-fluid w-100 mb-2">
-    <p>Afbeelding 3</p>
+<div id="carouselExampleCaptions"
+     class="carousel slide carousel-fade"
+     data-bs-ride="carousel"
+     data-bs-interval="5000">
+  <div class="carousel-indicators">
+    <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+    <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="1" aria-label="Slide 2"></button>
+  </div>
+  <div class="carousel-inner">
+    <div class="carousel-item active">
+      <img src="afbeeldingen/foto_slideshow1.png"
+     class="d-block w-100 carousel-img"
+     alt="Talen en technologieën">
+      <div class="carousel-caption d-none d-md-block">
+        <h5>Talen en technologieën</h5>
+        <p>Linux, Python, HTML, CSS en netwerken.</p>
+      </div>
+    </div>
+    <div class="carousel-item">
+      <img src="afbeeldingen/foto_slideshow2.png"
+     class="d-block w-100 carousel-img contain-img"
+     alt="Mijn ervaring">
+      <div class="carousel-caption d-none d-md-block">
+        <h5>Mijn ervaring</h5>
+        <p>
+            2 maanden werkervaring als hulp-elektricien,
+            6 maanden werkervaring bij Van Havere Kapellen,
+            Student Systeem- en Netwerkbeheer.</p>
+      </div>
+    </div>
+  </div>
+  <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide="prev">
+    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">Previous</span>
+  </button>
+  <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide="next">
+    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">Next</span>
+  </button>
 </div>
 
 </div>
 
 <hr class="border-light">
 
-<!--links -->
+
+<!-- links -->
 <div class="row text-center my-5 g-4">
 
-<div class="col-lg-4 col-md-6 col-12">
-    <img src="https://via.placeholder.com/150" class="img-fluid mb-2">
-    <p>Projects</p>
-    <a href="portfolio.html" class="btn btn-custom">Bekijk</a>
-</div>
+    <div class="col-lg-4 col-md-6 col-12">
 
-<div class="col-lg-4 col-md-6 col-12">
-    <img src="https://via.placeholder.com/150" class="img-fluid mb-2">
-    <p>Detail page</p>
-     <a href="project1-3.html" class="btn btn-custom">Bekijk</a>
-</div>
+        <img src="afbeeldingen/foto_projects.png"
+             class="img-fluid mb-2 rounded">
 
-<div class="col-lg-4 col-md-6 col-12">
-    <img src="https://via.placeholder.com/150" class="img-fluid mb-2">
-    <p>Contact</p>
-    <a href="contact.html" class="btn btn-custom">Bekijk</a>
-</div>
+
+        <a href="portfolio.html" class="btn btn-custom">
+            Bekijk
+        </a>
+
+    </div>
+
+
+    <div class="col-lg-4 col-md-6 col-12">
+
+        <img src="afbeeldingen/foto_klanten_home.png"
+             class="img-fluid mb-2 rounded">
+
+
+        <a href="klanten.html" class="btn btn-custom">
+            Bekijk
+        </a>
+
+    </div>
+
+
+    <div class="col-lg-4 col-md-6 col-12">
+
+        <img src="afbeeldingen/foto_contact.png"
+             class="img-fluid mb-2 rounded">
+
+
+        <a href="contact.html" class="btn btn-custom">
+            Bekijk
+        </a>
+
+    </div>
 
 </div>
 
 </main>
 
-<!--footer-->
+
+<!-- footer -->
 <footer class="text-center p-4">
-    <p>© 2025 Jules Van Dam</p>
+<p>© <span id="year"></span> Jules Van Dam</p>
 </footer>
-<!--Bootstrap js vr dropdown-->
+
+
+<!-- Bootstrap js -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- Leaflet -->
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+<script src="js/javascript.js"></script>
+
 </body>
 </html>
